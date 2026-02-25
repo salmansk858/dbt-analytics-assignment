@@ -1,0 +1,19 @@
+# Requirements file for dbt mini project
+
+# Core dbt dependencies
+dbt-core==1.7.7
+dbt-duckdb==1.7.2
+
+# DuckDB database
+duckdb==0.9.2
+
+# Data manipulation and analysis
+pandas==2.1.4
+numpy==1.26.3
+
+# Development tools
+sqlfluff==2.3.5  # SQL linting
+black==23.12.1   # Python code formatting
+
+# Optional: For better terminal output
+rich==13.7.0
