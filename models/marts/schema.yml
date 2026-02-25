@@ -1,0 +1,17 @@
+version: 2
+models:
+  - name: fct_user_revenue
+    description: "Final user-level revenue analytics table"
+    columns:
+      - name: user_id
+        tests: [unique, not_null]
+      - name: total_revenue
+        tests: [not_null]
+      - name: customer_segment
+        tests:
+          - accepted_values:
+              values: ['no_orders','one_time_buyer','occasional_buyer','frequent_buyer']
+      - name: revenue_segment
+        tests:
+          - accepted_values:
+              values: ['no_revenue','low_value','medium_value','high_value']

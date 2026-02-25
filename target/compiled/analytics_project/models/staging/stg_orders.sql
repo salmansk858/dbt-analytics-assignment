@@ -1,0 +1,12 @@
+WITH source AS (
+    SELECT * FROM raw.orders
+),
+renamed AS (
+    SELECT
+        CAST(order_id AS INTEGER)   AS order_id,
+        CAST(user_id AS INTEGER)    AS user_id,
+        LOWER(TRIM(status))         AS order_status,
+        CAST(order_date AS DATE)    AS order_date
+    FROM source
+)
+SELECT * FROM renamed

@@ -1,0 +1,9 @@
+version: 2
+models:
+  - name: int_orders_with_payments
+    description: "Orders joined with successful payments"
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: user_id
+        tests: [not_null]
