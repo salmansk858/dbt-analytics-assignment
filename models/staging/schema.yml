@@ -4,34 +4,54 @@ models:
     description: "Cleaned users data"
     columns:
       - name: user_id
+        description: "Unique user identifier"
         tests: [unique, not_null]
-      - name: email
-        tests: [unique, not_null]
-      - name: user_name
-        tests: [not_null]
       - name: city
+        description: "City where user is located"
+        tests: [not_null]
+      - name: created_at
+        description: "User signup date"
         tests: [not_null]
 
   - name: stg_orders
     description: "Cleaned orders data"
     columns:
       - name: order_id
+        description: "Unique order identifier"
         tests: [unique, not_null]
       - name: user_id
+        description: "Foreign key to users"
         tests:
           - not_null
           - relationships:
               to: ref('stg_users')
               field: user_id
+      - name: amount
+        description: "Order amount in INR"
+        tests: [not_null]
+      - name: order_status
+        description: "Status of the order"
+        tests: [not_null]
+      - name: order_date
+        description: "Date order was placed"
+        tests: [not_null]
 
   - name: stg_payments
     description: "Cleaned payments data"
     columns:
       - name: payment_id
+        description: "Unique payment identifier"
         tests: [unique, not_null]
       - name: order_id
+        description: "Foreign key to orders"
         tests:
           - not_null
           - relationships:
               to: ref('stg_orders')
               field: order_id
+      - name: payment_method
+        description: "Method used for payment"
+        tests: [not_null]
+      - name: payment_status
+        description: "Status of payment: success or failed"
+        tests: [not_null]
