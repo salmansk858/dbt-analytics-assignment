@@ -4,14 +4,34 @@ models:
     description: "Final user-level revenue analytics table"
     columns:
       - name: user_id
+        description: "Unique user identifier"
         tests: [unique, not_null]
+      - name: user_name
+        description: "Full name of the user"
+      - name: email
+        description: "User email address"
+      - name: city
+        description: "City where user is located"
+      - name: user_signup_date
+        description: "Date user created their account"
+      - name: total_orders
+        description: "Total number of orders placed by user"
       - name: total_revenue
+        description: "Total revenue from all successful payments"
         tests: [not_null]
+      - name: avg_order_value
+        description: "Average value per order"
+      - name: first_order_date
+        description: "Date of user's very first order"
+      - name: last_order_date
+        description: "Date of user's most recent order"
       - name: customer_segment
+        description: "Segment based on order frequency: no_orders, one_time_buyer, occasional_buyer, frequent_buyer"
         tests:
           - accepted_values:
               values: ['no_orders','one_time_buyer','occasional_buyer','frequent_buyer']
       - name: revenue_segment
+        description: "Segment based on total spending: no_revenue, low_value, medium_value, high_value"
         tests:
           - accepted_values:
               values: ['no_revenue','low_value','medium_value','high_value']

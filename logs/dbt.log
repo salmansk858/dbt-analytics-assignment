@@ -5226,3 +5226,339 @@ KeyboardInterrupt
 
 [0m01:05:18.809232 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x106e00cd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109251ca0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109251880>]}
 [0m01:05:18.809644 [debug] [MainThread]: Flushing usage events
+[0m00:10:27.158631 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1097dc610>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b961160>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b9673d0>]}
+
+
+============================== 00:10:27.161557 | e9419d2e-79dd-46fe-95ab-4d6ea8874f08 ==============================
+[0m00:10:27.161557 [info ] [MainThread]: Running with dbt=1.7.7
+[0m00:10:27.161890 [debug] [MainThread]: running dbt with arguments {'cache_selected_only': 'False', 'log_path': '/Users/adnan/Desktop/dbt_mini_project/dbt_project/logs', 'no_print': 'None', 'write_json': 'True', 'invocation_command': 'dbt docs generate --profiles-dir .', 'introspect': 'True', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'target_path': 'None', 'log_cache_events': 'False', 'printer_width': '80', 'static_parser': 'True', 'debug': 'False', 'quiet': 'False', 'warn_error': 'None', 'indirect_selection': 'eager', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'profiles_dir': '.', 'fail_fast': 'False', 'log_format': 'default', 'version_check': 'True'}
+[0m00:10:27.377410 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'e9419d2e-79dd-46fe-95ab-4d6ea8874f08', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b938f70>]}
+[0m00:10:27.429121 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'e9419d2e-79dd-46fe-95ab-4d6ea8874f08', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ba47610>]}
+[0m00:10:27.429983 [info ] [MainThread]: Registered adapter: duckdb=1.7.2
+[0m00:10:27.463722 [debug] [MainThread]: checksum: 54188551c516f4dd1c42b8d9c289f2bf49f18ae42632e2ba36a64ad29fd60da4, vars: {}, profile: , target: , version: 1.7.7
+[0m00:10:27.496526 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 1 files changed.
+[0m00:10:27.497002 [debug] [MainThread]: Partial parsing: updated file: analytics_project://models/marts/schema.yml
+[0m00:10:27.695645 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'e9419d2e-79dd-46fe-95ab-4d6ea8874f08', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c142e20>]}
+[0m00:10:27.698079 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'e9419d2e-79dd-46fe-95ab-4d6ea8874f08', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10bcdd280>]}
+[0m00:10:27.698348 [info ] [MainThread]: Found 5 models, 22 tests, 0 sources, 0 exposures, 0 metrics, 391 macros, 0 groups, 0 semantic models
+[0m00:10:27.698563 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'e9419d2e-79dd-46fe-95ab-4d6ea8874f08', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10bcdd2b0>]}
+[0m00:10:27.699787 [info ] [MainThread]: 
+[0m00:10:27.700216 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m00:10:27.700859 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_analytics_main'
+[0m00:10:27.706769 [debug] [ThreadPool]: Using duckdb connection "list_analytics_main"
+[0m00:10:27.706956 [debug] [ThreadPool]: On list_analytics_main: BEGIN
+[0m00:10:27.707116 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m00:10:27.715553 [debug] [ThreadPool]: SQL status: OK in 0.0 seconds
+[0m00:10:27.715744 [debug] [ThreadPool]: Using duckdb connection "list_analytics_main"
+[0m00:10:27.715916 [debug] [ThreadPool]: On list_analytics_main: /* {"app": "dbt", "dbt_version": "1.7.7", "profile_name": "analytics_project", "target_name": "dev", "connection_name": "list_analytics_main"} */
+select
+      'analytics' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where table_schema = 'main'
+    and table_catalog = 'analytics'
+  
+[0m00:10:27.732190 [debug] [ThreadPool]: SQL status: OK in 0.0 seconds
+[0m00:10:27.736888 [debug] [ThreadPool]: On list_analytics_main: ROLLBACK
+[0m00:10:27.738507 [debug] [ThreadPool]: Failed to rollback 'list_analytics_main'
+[0m00:10:27.738680 [debug] [ThreadPool]: On list_analytics_main: Close
+[0m00:10:27.740201 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'e9419d2e-79dd-46fe-95ab-4d6ea8874f08', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10bcdd130>]}
+[0m00:10:27.740594 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m00:10:27.740785 [info ] [MainThread]: 
+[0m00:10:27.742119 [debug] [Thread-1  ]: Began running node model.analytics_project.stg_orders
+[0m00:10:27.742357 [debug] [Thread-2  ]: Began running node model.analytics_project.stg_payments
+[0m00:10:27.742720 [debug] [Thread-1  ]: Re-using an available connection from the pool (formerly list_analytics_main, now model.analytics_project.stg_orders)
+[0m00:10:27.742918 [debug] [Thread-3  ]: Began running node model.analytics_project.stg_users
+[0m00:10:27.743295 [debug] [Thread-2  ]: Acquiring new duckdb connection 'model.analytics_project.stg_payments'
+[0m00:10:27.743503 [debug] [Thread-1  ]: Began compiling node model.analytics_project.stg_orders
+[0m00:10:27.743862 [debug] [Thread-3  ]: Acquiring new duckdb connection 'model.analytics_project.stg_users'
+[0m00:10:27.744057 [debug] [Thread-2  ]: Began compiling node model.analytics_project.stg_payments
+[0m00:10:27.748024 [debug] [Thread-1  ]: Writing injected SQL for node "model.analytics_project.stg_orders"
+[0m00:10:27.748232 [debug] [Thread-3  ]: Began compiling node model.analytics_project.stg_users
+[0m00:10:27.749324 [debug] [Thread-2  ]: Writing injected SQL for node "model.analytics_project.stg_payments"
+[0m00:10:27.750905 [debug] [Thread-3  ]: Writing injected SQL for node "model.analytics_project.stg_users"
+[0m00:10:27.751481 [debug] [Thread-2  ]: Timing info for model.analytics_project.stg_payments (compile): 00:10:27.748358 => 00:10:27.751342
+[0m00:10:27.751721 [debug] [Thread-3  ]: Timing info for model.analytics_project.stg_users (compile): 00:10:27.749486 => 00:10:27.751603
+[0m00:10:27.751946 [debug] [Thread-1  ]: Timing info for model.analytics_project.stg_orders (compile): 00:10:27.744178 => 00:10:27.751841
+[0m00:10:27.752128 [debug] [Thread-2  ]: Began executing node model.analytics_project.stg_payments
+[0m00:10:27.752321 [debug] [Thread-3  ]: Began executing node model.analytics_project.stg_users
+[0m00:10:27.752505 [debug] [Thread-1  ]: Began executing node model.analytics_project.stg_orders
+[0m00:10:27.752731 [debug] [Thread-2  ]: Timing info for model.analytics_project.stg_payments (execute): 00:10:27.752623 => 00:10:27.752629
+[0m00:10:27.752953 [debug] [Thread-3  ]: Timing info for model.analytics_project.stg_users (execute): 00:10:27.752846 => 00:10:27.752850
+[0m00:10:27.753174 [debug] [Thread-1  ]: Timing info for model.analytics_project.stg_orders (execute): 00:10:27.753070 => 00:10:27.753073
+[0m00:10:27.753634 [debug] [Thread-2  ]: Finished running node model.analytics_project.stg_payments
+[0m00:10:27.754072 [debug] [Thread-3  ]: Finished running node model.analytics_project.stg_users
+[0m00:10:27.754506 [debug] [Thread-1  ]: Finished running node model.analytics_project.stg_orders
+[0m00:10:27.755061 [debug] [Thread-4  ]: Began running node test.analytics_project.not_null_stg_payments_order_id.601cf57649
+[0m00:10:27.755290 [debug] [Thread-2  ]: Began running node test.analytics_project.not_null_stg_payments_payment_id.c19cc50075
+[0m00:10:27.755658 [debug] [Thread-4  ]: Acquiring new duckdb connection 'test.analytics_project.not_null_stg_payments_order_id.601cf57649'
+[0m00:10:27.755873 [debug] [Thread-3  ]: Began running node test.analytics_project.not_null_stg_users_city.8ea4add8f3
+[0m00:10:27.756077 [debug] [Thread-1  ]: Began running node test.analytics_project.not_null_stg_users_email.2723c62e0e
+[0m00:10:27.756411 [debug] [Thread-2  ]: Re-using an available connection from the pool (formerly model.analytics_project.stg_payments, now test.analytics_project.not_null_stg_payments_payment_id.c19cc50075)
+[0m00:10:27.756612 [debug] [Thread-4  ]: Began compiling node test.analytics_project.not_null_stg_payments_order_id.601cf57649
+[0m00:10:27.756941 [debug] [Thread-3  ]: Re-using an available connection from the pool (formerly model.analytics_project.stg_users, now test.analytics_project.not_null_stg_users_city.8ea4add8f3)
+[0m00:10:27.757275 [debug] [Thread-1  ]: Re-using an available connection from the pool (formerly model.analytics_project.stg_orders, now test.analytics_project.not_null_stg_users_email.2723c62e0e)
+[0m00:10:27.757466 [debug] [Thread-2  ]: Began compiling node test.analytics_project.not_null_stg_payments_payment_id.c19cc50075
+[0m00:10:27.762464 [debug] [Thread-4  ]: Writing injected SQL for node "test.analytics_project.not_null_stg_payments_order_id.601cf57649"
+[0m00:10:27.762678 [debug] [Thread-3  ]: Began compiling node test.analytics_project.not_null_stg_users_city.8ea4add8f3
+[0m00:10:27.762877 [debug] [Thread-1  ]: Began compiling node test.analytics_project.not_null_stg_users_email.2723c62e0e
+[0m00:10:27.765300 [debug] [Thread-2  ]: Writing injected SQL for node "test.analytics_project.not_null_stg_payments_payment_id.c19cc50075"
+[0m00:10:27.767711 [debug] [Thread-3  ]: Writing injected SQL for node "test.analytics_project.not_null_stg_users_city.8ea4add8f3"
+[0m00:10:27.770128 [debug] [Thread-1  ]: Writing injected SQL for node "test.analytics_project.not_null_stg_users_email.2723c62e0e"
+[0m00:10:27.770507 [debug] [Thread-4  ]: Timing info for test.analytics_project.not_null_stg_payments_order_id.601cf57649 (compile): 00:10:27.757595 => 00:10:27.770362
+[0m00:10:27.770797 [debug] [Thread-4  ]: Began executing node test.analytics_project.not_null_stg_payments_order_id.601cf57649
+[0m00:10:27.771050 [debug] [Thread-3  ]: Timing info for test.analytics_project.not_null_stg_users_city.8ea4add8f3 (compile): 00:10:27.765473 => 00:10:27.770926
+[0m00:10:27.771310 [debug] [Thread-4  ]: Timing info for test.analytics_project.not_null_stg_payments_order_id.601cf57649 (execute): 00:10:27.771184 => 00:10:27.771188
+[0m00:10:27.771540 [debug] [Thread-2  ]: Timing info for test.analytics_project.not_null_stg_payments_payment_id.c19cc50075 (compile): 00:10:27.763007 => 00:10:27.771430
+[0m00:10:27.771760 [debug] [Thread-3  ]: Began executing node test.analytics_project.not_null_stg_users_city.8ea4add8f3
+[0m00:10:27.772246 [debug] [Thread-4  ]: Finished running node test.analytics_project.not_null_stg_payments_order_id.601cf57649
+[0m00:10:27.772479 [debug] [Thread-1  ]: Timing info for test.analytics_project.not_null_stg_users_email.2723c62e0e (compile): 00:10:27.767859 => 00:10:27.772371
+[0m00:10:27.772660 [debug] [Thread-2  ]: Began executing node test.analytics_project.not_null_stg_payments_payment_id.c19cc50075
+[0m00:10:27.772889 [debug] [Thread-3  ]: Timing info for test.analytics_project.not_null_stg_users_city.8ea4add8f3 (execute): 00:10:27.772783 => 00:10:27.772787
+[0m00:10:27.773102 [debug] [Thread-4  ]: Began running node test.analytics_project.not_null_stg_users_user_id.980dfc1b77
+[0m00:10:27.773314 [debug] [Thread-1  ]: Began executing node test.analytics_project.not_null_stg_users_email.2723c62e0e
+[0m00:10:27.773544 [debug] [Thread-2  ]: Timing info for test.analytics_project.not_null_stg_payments_payment_id.c19cc50075 (execute): 00:10:27.773433 => 00:10:27.773436
+[0m00:10:27.773999 [debug] [Thread-3  ]: Finished running node test.analytics_project.not_null_stg_users_city.8ea4add8f3
+[0m00:10:27.774331 [debug] [Thread-4  ]: Re-using an available connection from the pool (formerly test.analytics_project.not_null_stg_payments_order_id.601cf57649, now test.analytics_project.not_null_stg_users_user_id.980dfc1b77)
+[0m00:10:27.774572 [debug] [Thread-1  ]: Timing info for test.analytics_project.not_null_stg_users_email.2723c62e0e (execute): 00:10:27.774461 => 00:10:27.774464
+[0m00:10:27.775089 [debug] [Thread-2  ]: Finished running node test.analytics_project.not_null_stg_payments_payment_id.c19cc50075
+[0m00:10:27.775338 [debug] [Thread-3  ]: Began running node test.analytics_project.not_null_stg_users_user_name.226879cc53
+[0m00:10:27.775572 [debug] [Thread-4  ]: Began compiling node test.analytics_project.not_null_stg_users_user_id.980dfc1b77
+[0m00:10:27.776052 [debug] [Thread-1  ]: Finished running node test.analytics_project.not_null_stg_users_email.2723c62e0e
+[0m00:10:27.776270 [debug] [Thread-2  ]: Began running node test.analytics_project.unique_stg_payments_payment_id.3744510712
+[0m00:10:27.776630 [debug] [Thread-3  ]: Re-using an available connection from the pool (formerly test.analytics_project.not_null_stg_users_city.8ea4add8f3, now test.analytics_project.not_null_stg_users_user_name.226879cc53)
+[0m00:10:27.779163 [debug] [Thread-4  ]: Writing injected SQL for node "test.analytics_project.not_null_stg_users_user_id.980dfc1b77"
+[0m00:10:27.779400 [debug] [Thread-1  ]: Began running node test.analytics_project.unique_stg_users_email.7ba574d07b
+[0m00:10:27.779753 [debug] [Thread-2  ]: Re-using an available connection from the pool (formerly test.analytics_project.not_null_stg_payments_payment_id.c19cc50075, now test.analytics_project.unique_stg_payments_payment_id.3744510712)
+[0m00:10:27.779949 [debug] [Thread-3  ]: Began compiling node test.analytics_project.not_null_stg_users_user_name.226879cc53
+[0m00:10:27.780324 [debug] [Thread-1  ]: Re-using an available connection from the pool (formerly test.analytics_project.not_null_stg_users_email.2723c62e0e, now test.analytics_project.unique_stg_users_email.7ba574d07b)
+[0m00:10:27.780541 [debug] [Thread-2  ]: Began compiling node test.analytics_project.unique_stg_payments_payment_id.3744510712
+[0m00:10:27.782929 [debug] [Thread-3  ]: Writing injected SQL for node "test.analytics_project.not_null_stg_users_user_name.226879cc53"
+[0m00:10:27.783177 [debug] [Thread-4  ]: Timing info for test.analytics_project.not_null_stg_users_user_id.980dfc1b77 (compile): 00:10:27.776762 => 00:10:27.783065
+[0m00:10:27.783357 [debug] [Thread-1  ]: Began compiling node test.analytics_project.unique_stg_users_email.7ba574d07b
+[0m00:10:27.787544 [debug] [Thread-2  ]: Writing injected SQL for node "test.analytics_project.unique_stg_payments_payment_id.3744510712"
+[0m00:10:27.787797 [debug] [Thread-4  ]: Began executing node test.analytics_project.not_null_stg_users_user_id.980dfc1b77
+[0m00:10:27.790135 [debug] [Thread-1  ]: Writing injected SQL for node "test.analytics_project.unique_stg_users_email.7ba574d07b"
+[0m00:10:27.790432 [debug] [Thread-3  ]: Timing info for test.analytics_project.not_null_stg_users_user_name.226879cc53 (compile): 00:10:27.780686 => 00:10:27.790316
+[0m00:10:27.790670 [debug] [Thread-4  ]: Timing info for test.analytics_project.not_null_stg_users_user_id.980dfc1b77 (execute): 00:10:27.790549 => 00:10:27.790554
+[0m00:10:27.790918 [debug] [Thread-3  ]: Began executing node test.analytics_project.not_null_stg_users_user_name.226879cc53
+[0m00:10:27.791147 [debug] [Thread-2  ]: Timing info for test.analytics_project.unique_stg_payments_payment_id.3744510712 (compile): 00:10:27.783484 => 00:10:27.791041
+[0m00:10:27.791612 [debug] [Thread-4  ]: Finished running node test.analytics_project.not_null_stg_users_user_id.980dfc1b77
+[0m00:10:27.791859 [debug] [Thread-3  ]: Timing info for test.analytics_project.not_null_stg_users_user_name.226879cc53 (execute): 00:10:27.791743 => 00:10:27.791748
+[0m00:10:27.792076 [debug] [Thread-1  ]: Timing info for test.analytics_project.unique_stg_users_email.7ba574d07b (compile): 00:10:27.787940 => 00:10:27.791973
+[0m00:10:27.792274 [debug] [Thread-2  ]: Began executing node test.analytics_project.unique_stg_payments_payment_id.3744510712
+[0m00:10:27.792496 [debug] [Thread-4  ]: Began running node test.analytics_project.unique_stg_users_user_id.c2ff477e6b
+[0m00:10:27.792967 [debug] [Thread-3  ]: Finished running node test.analytics_project.not_null_stg_users_user_name.226879cc53
+[0m00:10:27.793165 [debug] [Thread-1  ]: Began executing node test.analytics_project.unique_stg_users_email.7ba574d07b
+[0m00:10:27.793396 [debug] [Thread-2  ]: Timing info for test.analytics_project.unique_stg_payments_payment_id.3744510712 (execute): 00:10:27.793286 => 00:10:27.793290
+[0m00:10:27.793717 [debug] [Thread-4  ]: Re-using an available connection from the pool (formerly test.analytics_project.not_null_stg_users_user_id.980dfc1b77, now test.analytics_project.unique_stg_users_user_id.c2ff477e6b)
+[0m00:10:27.793949 [debug] [Thread-3  ]: Began running node model.analytics_project.int_orders_with_payments
+[0m00:10:27.794206 [debug] [Thread-1  ]: Timing info for test.analytics_project.unique_stg_users_email.7ba574d07b (execute): 00:10:27.794091 => 00:10:27.794094
+[0m00:10:27.794650 [debug] [Thread-2  ]: Finished running node test.analytics_project.unique_stg_payments_payment_id.3744510712
+[0m00:10:27.794835 [debug] [Thread-4  ]: Began compiling node test.analytics_project.unique_stg_users_user_id.c2ff477e6b
+[0m00:10:27.795154 [debug] [Thread-3  ]: Re-using an available connection from the pool (formerly test.analytics_project.not_null_stg_users_user_name.226879cc53, now model.analytics_project.int_orders_with_payments)
+[0m00:10:27.795593 [debug] [Thread-1  ]: Finished running node test.analytics_project.unique_stg_users_email.7ba574d07b
+[0m00:10:27.795805 [debug] [Thread-2  ]: Began running node test.analytics_project.not_null_stg_orders_order_id.81cfe2fe64
+[0m00:10:27.798256 [debug] [Thread-4  ]: Writing injected SQL for node "test.analytics_project.unique_stg_users_user_id.c2ff477e6b"
+[0m00:10:27.798467 [debug] [Thread-3  ]: Began compiling node model.analytics_project.int_orders_with_payments
+[0m00:10:27.798690 [debug] [Thread-1  ]: Began running node test.analytics_project.not_null_stg_orders_user_id.7d129d0209
+[0m00:10:27.799042 [debug] [Thread-2  ]: Re-using an available connection from the pool (formerly test.analytics_project.unique_stg_payments_payment_id.3744510712, now test.analytics_project.not_null_stg_orders_order_id.81cfe2fe64)
+[0m00:10:27.800821 [debug] [Thread-3  ]: Writing injected SQL for node "model.analytics_project.int_orders_with_payments"
+[0m00:10:27.801179 [debug] [Thread-1  ]: Re-using an available connection from the pool (formerly test.analytics_project.unique_stg_users_email.7ba574d07b, now test.analytics_project.not_null_stg_orders_user_id.7d129d0209)
+[0m00:10:27.801409 [debug] [Thread-2  ]: Began compiling node test.analytics_project.not_null_stg_orders_order_id.81cfe2fe64
+[0m00:10:27.801640 [debug] [Thread-4  ]: Timing info for test.analytics_project.unique_stg_users_user_id.c2ff477e6b (compile): 00:10:27.795942 => 00:10:27.801528
+[0m00:10:27.801853 [debug] [Thread-1  ]: Began compiling node test.analytics_project.not_null_stg_orders_user_id.7d129d0209
+[0m00:10:27.804242 [debug] [Thread-2  ]: Writing injected SQL for node "test.analytics_project.not_null_stg_orders_order_id.81cfe2fe64"
+[0m00:10:27.804473 [debug] [Thread-4  ]: Began executing node test.analytics_project.unique_stg_users_user_id.c2ff477e6b
+[0m00:10:27.806909 [debug] [Thread-1  ]: Writing injected SQL for node "test.analytics_project.not_null_stg_orders_user_id.7d129d0209"
+[0m00:10:27.807241 [debug] [Thread-4  ]: Timing info for test.analytics_project.unique_stg_users_user_id.c2ff477e6b (execute): 00:10:27.807114 => 00:10:27.807118
+[0m00:10:27.807492 [debug] [Thread-3  ]: Timing info for model.analytics_project.int_orders_with_payments (compile): 00:10:27.799211 => 00:10:27.807383
+[0m00:10:27.807994 [debug] [Thread-4  ]: Finished running node test.analytics_project.unique_stg_users_user_id.c2ff477e6b
+[0m00:10:27.808242 [debug] [Thread-2  ]: Timing info for test.analytics_project.not_null_stg_orders_order_id.81cfe2fe64 (compile): 00:10:27.801979 => 00:10:27.808126
+[0m00:10:27.808431 [debug] [Thread-3  ]: Began executing node model.analytics_project.int_orders_with_payments
+[0m00:10:27.808664 [debug] [Thread-4  ]: Began running node test.analytics_project.relationships_stg_orders_user_id__user_id__ref_stg_users_.42a5ade737
+[0m00:10:27.808890 [debug] [Thread-2  ]: Began executing node test.analytics_project.not_null_stg_orders_order_id.81cfe2fe64
+[0m00:10:27.809117 [debug] [Thread-1  ]: Timing info for test.analytics_project.not_null_stg_orders_user_id.7d129d0209 (compile): 00:10:27.804614 => 00:10:27.809009
+[0m00:10:27.809353 [debug] [Thread-3  ]: Timing info for model.analytics_project.int_orders_with_payments (execute): 00:10:27.809230 => 00:10:27.809233
+[0m00:10:27.809685 [debug] [Thread-4  ]: Re-using an available connection from the pool (formerly test.analytics_project.unique_stg_users_user_id.c2ff477e6b, now test.analytics_project.relationships_stg_orders_user_id__user_id__ref_stg_users_.42a5ade737)
+[0m00:10:27.809921 [debug] [Thread-2  ]: Timing info for test.analytics_project.not_null_stg_orders_order_id.81cfe2fe64 (execute): 00:10:27.809813 => 00:10:27.809816
+[0m00:10:27.810108 [debug] [Thread-1  ]: Began executing node test.analytics_project.not_null_stg_orders_user_id.7d129d0209
+[0m00:10:27.810556 [debug] [Thread-3  ]: Finished running node model.analytics_project.int_orders_with_payments
+[0m00:10:27.810749 [debug] [Thread-4  ]: Began compiling node test.analytics_project.relationships_stg_orders_user_id__user_id__ref_stg_users_.42a5ade737
+[0m00:10:27.811188 [debug] [Thread-2  ]: Finished running node test.analytics_project.not_null_stg_orders_order_id.81cfe2fe64
+[0m00:10:27.811417 [debug] [Thread-1  ]: Timing info for test.analytics_project.not_null_stg_orders_user_id.7d129d0209 (execute): 00:10:27.811310 => 00:10:27.811313
+[0m00:10:27.811633 [debug] [Thread-3  ]: Began running node test.analytics_project.relationships_stg_payments_order_id__order_id__ref_stg_orders_.8426a3f3d3
+[0m00:10:27.816011 [debug] [Thread-4  ]: Writing injected SQL for node "test.analytics_project.relationships_stg_orders_user_id__user_id__ref_stg_users_.42a5ade737"
+[0m00:10:27.816255 [debug] [Thread-2  ]: Began running node test.analytics_project.unique_stg_orders_order_id.e3b841c71a
+[0m00:10:27.816735 [debug] [Thread-1  ]: Finished running node test.analytics_project.not_null_stg_orders_user_id.7d129d0209
+[0m00:10:27.817065 [debug] [Thread-3  ]: Re-using an available connection from the pool (formerly model.analytics_project.int_orders_with_payments, now test.analytics_project.relationships_stg_payments_order_id__order_id__ref_stg_orders_.8426a3f3d3)
+[0m00:10:27.817444 [debug] [Thread-2  ]: Re-using an available connection from the pool (formerly test.analytics_project.not_null_stg_orders_order_id.81cfe2fe64, now test.analytics_project.unique_stg_orders_order_id.e3b841c71a)
+[0m00:10:27.817680 [debug] [Thread-1  ]: Began running node model.analytics_project.fct_user_revenue
+[0m00:10:27.817919 [debug] [Thread-3  ]: Began compiling node test.analytics_project.relationships_stg_payments_order_id__order_id__ref_stg_orders_.8426a3f3d3
+[0m00:10:27.818152 [debug] [Thread-4  ]: Timing info for test.analytics_project.relationships_stg_orders_user_id__user_id__ref_stg_users_.42a5ade737 (compile): 00:10:27.811843 => 00:10:27.818041
+[0m00:10:27.818341 [debug] [Thread-2  ]: Began compiling node test.analytics_project.unique_stg_orders_order_id.e3b841c71a
+[0m00:10:27.818669 [debug] [Thread-1  ]: Re-using an available connection from the pool (formerly test.analytics_project.not_null_stg_orders_user_id.7d129d0209, now model.analytics_project.fct_user_revenue)
+[0m00:10:27.821685 [debug] [Thread-3  ]: Writing injected SQL for node "test.analytics_project.relationships_stg_payments_order_id__order_id__ref_stg_orders_.8426a3f3d3"
+[0m00:10:27.821898 [debug] [Thread-4  ]: Began executing node test.analytics_project.relationships_stg_orders_user_id__user_id__ref_stg_users_.42a5ade737
+[0m00:10:27.824892 [debug] [Thread-2  ]: Writing injected SQL for node "test.analytics_project.unique_stg_orders_order_id.e3b841c71a"
+[0m00:10:27.825101 [debug] [Thread-1  ]: Began compiling node model.analytics_project.fct_user_revenue
+[0m00:10:27.825381 [debug] [Thread-4  ]: Timing info for test.analytics_project.relationships_stg_orders_user_id__user_id__ref_stg_users_.42a5ade737 (execute): 00:10:27.825257 => 00:10:27.825263
+[0m00:10:27.827389 [debug] [Thread-1  ]: Writing injected SQL for node "model.analytics_project.fct_user_revenue"
+[0m00:10:27.827640 [debug] [Thread-3  ]: Timing info for test.analytics_project.relationships_stg_payments_order_id__order_id__ref_stg_orders_.8426a3f3d3 (compile): 00:10:27.818793 => 00:10:27.827515
+[0m00:10:27.828125 [debug] [Thread-4  ]: Finished running node test.analytics_project.relationships_stg_orders_user_id__user_id__ref_stg_users_.42a5ade737
+[0m00:10:27.828388 [debug] [Thread-2  ]: Timing info for test.analytics_project.unique_stg_orders_order_id.e3b841c71a (compile): 00:10:27.822031 => 00:10:27.828270
+[0m00:10:27.828602 [debug] [Thread-3  ]: Began executing node test.analytics_project.relationships_stg_payments_order_id__order_id__ref_stg_orders_.8426a3f3d3
+[0m00:10:27.828845 [debug] [Thread-4  ]: Began running node test.analytics_project.not_null_int_orders_with_payments_order_id.515ac15031
+[0m00:10:27.829104 [debug] [Thread-1  ]: Timing info for model.analytics_project.fct_user_revenue (compile): 00:10:27.825557 => 00:10:27.828991
+[0m00:10:27.829286 [debug] [Thread-2  ]: Began executing node test.analytics_project.unique_stg_orders_order_id.e3b841c71a
+[0m00:10:27.829523 [debug] [Thread-3  ]: Timing info for test.analytics_project.relationships_stg_payments_order_id__order_id__ref_stg_orders_.8426a3f3d3 (execute): 00:10:27.829412 => 00:10:27.829416
+[0m00:10:27.829846 [debug] [Thread-4  ]: Re-using an available connection from the pool (formerly test.analytics_project.relationships_stg_orders_user_id__user_id__ref_stg_users_.42a5ade737, now test.analytics_project.not_null_int_orders_with_payments_order_id.515ac15031)
+[0m00:10:27.830042 [debug] [Thread-1  ]: Began executing node model.analytics_project.fct_user_revenue
+[0m00:10:27.830268 [debug] [Thread-2  ]: Timing info for test.analytics_project.unique_stg_orders_order_id.e3b841c71a (execute): 00:10:27.830160 => 00:10:27.830163
+[0m00:10:27.830713 [debug] [Thread-3  ]: Finished running node test.analytics_project.relationships_stg_payments_order_id__order_id__ref_stg_orders_.8426a3f3d3
+[0m00:10:27.830909 [debug] [Thread-4  ]: Began compiling node test.analytics_project.not_null_int_orders_with_payments_order_id.515ac15031
+[0m00:10:27.831140 [debug] [Thread-1  ]: Timing info for model.analytics_project.fct_user_revenue (execute): 00:10:27.831032 => 00:10:27.831035
+[0m00:10:27.831581 [debug] [Thread-2  ]: Finished running node test.analytics_project.unique_stg_orders_order_id.e3b841c71a
+[0m00:10:27.831808 [debug] [Thread-3  ]: Began running node test.analytics_project.not_null_int_orders_with_payments_user_id.47bdfc02b4
+[0m00:10:27.834182 [debug] [Thread-4  ]: Writing injected SQL for node "test.analytics_project.not_null_int_orders_with_payments_order_id.515ac15031"
+[0m00:10:27.834656 [debug] [Thread-1  ]: Finished running node model.analytics_project.fct_user_revenue
+[0m00:10:27.834883 [debug] [Thread-2  ]: Began running node test.analytics_project.unique_int_orders_with_payments_order_id.143b94dbaf
+[0m00:10:27.835228 [debug] [Thread-3  ]: Re-using an available connection from the pool (formerly test.analytics_project.relationships_stg_payments_order_id__order_id__ref_stg_orders_.8426a3f3d3, now test.analytics_project.not_null_int_orders_with_payments_user_id.47bdfc02b4)
+[0m00:10:27.835729 [debug] [Thread-2  ]: Re-using an available connection from the pool (formerly test.analytics_project.unique_stg_orders_order_id.e3b841c71a, now test.analytics_project.unique_int_orders_with_payments_order_id.143b94dbaf)
+[0m00:10:27.835947 [debug] [Thread-1  ]: Began running node test.analytics_project.accepted_values_fct_user_revenue_customer_segment__no_orders__one_time_buyer__occasional_buyer__frequent_buyer.6379d1124f
+[0m00:10:27.836150 [debug] [Thread-3  ]: Began compiling node test.analytics_project.not_null_int_orders_with_payments_user_id.47bdfc02b4
+[0m00:10:27.836382 [debug] [Thread-4  ]: Timing info for test.analytics_project.not_null_int_orders_with_payments_order_id.515ac15031 (compile): 00:10:27.831948 => 00:10:27.836272
+[0m00:10:27.836567 [debug] [Thread-2  ]: Began compiling node test.analytics_project.unique_int_orders_with_payments_order_id.143b94dbaf
+[0m00:10:27.837014 [debug] [Thread-1  ]: Re-using an available connection from the pool (formerly model.analytics_project.fct_user_revenue, now test.analytics_project.accepted_values_fct_user_revenue_customer_segment__no_orders__one_time_buyer__occasional_buyer__frequent_buyer.6379d1124f)
+[0m00:10:27.839385 [debug] [Thread-3  ]: Writing injected SQL for node "test.analytics_project.not_null_int_orders_with_payments_user_id.47bdfc02b4"
+[0m00:10:27.839598 [debug] [Thread-4  ]: Began executing node test.analytics_project.not_null_int_orders_with_payments_order_id.515ac15031
+[0m00:10:27.841980 [debug] [Thread-2  ]: Writing injected SQL for node "test.analytics_project.unique_int_orders_with_payments_order_id.143b94dbaf"
+[0m00:10:27.842199 [debug] [Thread-1  ]: Began compiling node test.analytics_project.accepted_values_fct_user_revenue_customer_segment__no_orders__one_time_buyer__occasional_buyer__frequent_buyer.6379d1124f
+[0m00:10:27.842482 [debug] [Thread-4  ]: Timing info for test.analytics_project.not_null_int_orders_with_payments_order_id.515ac15031 (execute): 00:10:27.842360 => 00:10:27.842366
+[0m00:10:27.844959 [debug] [Thread-1  ]: Writing injected SQL for node "test.analytics_project.accepted_values_fct_user_revenue_customer_segment__no_orders__one_time_buyer__occasional_buyer__frequent_buyer.6379d1124f"
+[0m00:10:27.845220 [debug] [Thread-3  ]: Timing info for test.analytics_project.not_null_int_orders_with_payments_user_id.47bdfc02b4 (compile): 00:10:27.837142 => 00:10:27.845100
+[0m00:10:27.845671 [debug] [Thread-4  ]: Finished running node test.analytics_project.not_null_int_orders_with_payments_order_id.515ac15031
+[0m00:10:27.845935 [debug] [Thread-2  ]: Timing info for test.analytics_project.unique_int_orders_with_payments_order_id.143b94dbaf (compile): 00:10:27.839723 => 00:10:27.845824
+[0m00:10:27.846142 [debug] [Thread-3  ]: Began executing node test.analytics_project.not_null_int_orders_with_payments_user_id.47bdfc02b4
+[0m00:10:27.846388 [debug] [Thread-4  ]: Began running node test.analytics_project.accepted_values_fct_user_revenue_revenue_segment__no_revenue__low_value__medium_value__high_value.f02b50dcf0
+[0m00:10:27.846621 [debug] [Thread-2  ]: Began executing node test.analytics_project.unique_int_orders_with_payments_order_id.143b94dbaf
+[0m00:10:27.846866 [debug] [Thread-1  ]: Timing info for test.analytics_project.accepted_values_fct_user_revenue_customer_segment__no_orders__one_time_buyer__occasional_buyer__frequent_buyer.6379d1124f (compile): 00:10:27.842652 => 00:10:27.846748
+[0m00:10:27.847094 [debug] [Thread-3  ]: Timing info for test.analytics_project.not_null_int_orders_with_payments_user_id.47bdfc02b4 (execute): 00:10:27.846981 => 00:10:27.846985
+[0m00:10:27.847427 [debug] [Thread-4  ]: Re-using an available connection from the pool (formerly test.analytics_project.not_null_int_orders_with_payments_order_id.515ac15031, now test.analytics_project.accepted_values_fct_user_revenue_revenue_segment__no_revenue__low_value__medium_value__high_value.f02b50dcf0)
+[0m00:10:27.847673 [debug] [Thread-2  ]: Timing info for test.analytics_project.unique_int_orders_with_payments_order_id.143b94dbaf (execute): 00:10:27.847559 => 00:10:27.847562
+[0m00:10:27.847871 [debug] [Thread-1  ]: Began executing node test.analytics_project.accepted_values_fct_user_revenue_customer_segment__no_orders__one_time_buyer__occasional_buyer__frequent_buyer.6379d1124f
+[0m00:10:27.848330 [debug] [Thread-3  ]: Finished running node test.analytics_project.not_null_int_orders_with_payments_user_id.47bdfc02b4
+[0m00:10:27.848524 [debug] [Thread-4  ]: Began compiling node test.analytics_project.accepted_values_fct_user_revenue_revenue_segment__no_revenue__low_value__medium_value__high_value.f02b50dcf0
+[0m00:10:27.848992 [debug] [Thread-2  ]: Finished running node test.analytics_project.unique_int_orders_with_payments_order_id.143b94dbaf
+[0m00:10:27.849237 [debug] [Thread-1  ]: Timing info for test.analytics_project.accepted_values_fct_user_revenue_customer_segment__no_orders__one_time_buyer__occasional_buyer__frequent_buyer.6379d1124f (execute): 00:10:27.849122 => 00:10:27.849125
+[0m00:10:27.849463 [debug] [Thread-3  ]: Began running node test.analytics_project.not_null_fct_user_revenue_total_revenue.ee2e350a52
+[0m00:10:27.851997 [debug] [Thread-4  ]: Writing injected SQL for node "test.analytics_project.accepted_values_fct_user_revenue_revenue_segment__no_revenue__low_value__medium_value__high_value.f02b50dcf0"
+[0m00:10:27.852231 [debug] [Thread-2  ]: Began running node test.analytics_project.not_null_fct_user_revenue_user_id.6dd07af3dd
+[0m00:10:27.852701 [debug] [Thread-1  ]: Finished running node test.analytics_project.accepted_values_fct_user_revenue_customer_segment__no_orders__one_time_buyer__occasional_buyer__frequent_buyer.6379d1124f
+[0m00:10:27.853027 [debug] [Thread-3  ]: Re-using an available connection from the pool (formerly test.analytics_project.not_null_int_orders_with_payments_user_id.47bdfc02b4, now test.analytics_project.not_null_fct_user_revenue_total_revenue.ee2e350a52)
+[0m00:10:27.853392 [debug] [Thread-2  ]: Re-using an available connection from the pool (formerly test.analytics_project.unique_int_orders_with_payments_order_id.143b94dbaf, now test.analytics_project.not_null_fct_user_revenue_user_id.6dd07af3dd)
+[0m00:10:27.853625 [debug] [Thread-1  ]: Began running node test.analytics_project.unique_fct_user_revenue_user_id.96303ab465
+[0m00:10:27.853864 [debug] [Thread-3  ]: Began compiling node test.analytics_project.not_null_fct_user_revenue_total_revenue.ee2e350a52
+[0m00:10:27.854098 [debug] [Thread-4  ]: Timing info for test.analytics_project.accepted_values_fct_user_revenue_revenue_segment__no_revenue__low_value__medium_value__high_value.f02b50dcf0 (compile): 00:10:27.849601 => 00:10:27.853985
+[0m00:10:27.854280 [debug] [Thread-2  ]: Began compiling node test.analytics_project.not_null_fct_user_revenue_user_id.6dd07af3dd
+[0m00:10:27.854612 [debug] [Thread-1  ]: Re-using an available connection from the pool (formerly test.analytics_project.accepted_values_fct_user_revenue_customer_segment__no_orders__one_time_buyer__occasional_buyer__frequent_buyer.6379d1124f, now test.analytics_project.unique_fct_user_revenue_user_id.96303ab465)
+[0m00:10:27.857007 [debug] [Thread-3  ]: Writing injected SQL for node "test.analytics_project.not_null_fct_user_revenue_total_revenue.ee2e350a52"
+[0m00:10:27.857223 [debug] [Thread-4  ]: Began executing node test.analytics_project.accepted_values_fct_user_revenue_revenue_segment__no_revenue__low_value__medium_value__high_value.f02b50dcf0
+[0m00:10:27.860301 [debug] [Thread-2  ]: Writing injected SQL for node "test.analytics_project.not_null_fct_user_revenue_user_id.6dd07af3dd"
+[0m00:10:27.860515 [debug] [Thread-1  ]: Began compiling node test.analytics_project.unique_fct_user_revenue_user_id.96303ab465
+[0m00:10:27.860797 [debug] [Thread-4  ]: Timing info for test.analytics_project.accepted_values_fct_user_revenue_revenue_segment__no_revenue__low_value__medium_value__high_value.f02b50dcf0 (execute): 00:10:27.860672 => 00:10:27.860677
+[0m00:10:27.863123 [debug] [Thread-1  ]: Writing injected SQL for node "test.analytics_project.unique_fct_user_revenue_user_id.96303ab465"
+[0m00:10:27.863377 [debug] [Thread-3  ]: Timing info for test.analytics_project.not_null_fct_user_revenue_total_revenue.ee2e350a52 (compile): 00:10:27.854746 => 00:10:27.863257
+[0m00:10:27.863849 [debug] [Thread-4  ]: Finished running node test.analytics_project.accepted_values_fct_user_revenue_revenue_segment__no_revenue__low_value__medium_value__high_value.f02b50dcf0
+[0m00:10:27.864118 [debug] [Thread-2  ]: Timing info for test.analytics_project.not_null_fct_user_revenue_user_id.6dd07af3dd (compile): 00:10:27.857349 => 00:10:27.864009
+[0m00:10:27.864320 [debug] [Thread-3  ]: Began executing node test.analytics_project.not_null_fct_user_revenue_total_revenue.ee2e350a52
+[0m00:10:27.864583 [debug] [Thread-2  ]: Began executing node test.analytics_project.not_null_fct_user_revenue_user_id.6dd07af3dd
+[0m00:10:27.864835 [debug] [Thread-3  ]: Timing info for test.analytics_project.not_null_fct_user_revenue_total_revenue.ee2e350a52 (execute): 00:10:27.864715 => 00:10:27.864719
+[0m00:10:27.865060 [debug] [Thread-1  ]: Timing info for test.analytics_project.unique_fct_user_revenue_user_id.96303ab465 (compile): 00:10:27.860973 => 00:10:27.864950
+[0m00:10:27.865288 [debug] [Thread-2  ]: Timing info for test.analytics_project.not_null_fct_user_revenue_user_id.6dd07af3dd (execute): 00:10:27.865177 => 00:10:27.865180
+[0m00:10:27.865732 [debug] [Thread-3  ]: Finished running node test.analytics_project.not_null_fct_user_revenue_total_revenue.ee2e350a52
+[0m00:10:27.865928 [debug] [Thread-1  ]: Began executing node test.analytics_project.unique_fct_user_revenue_user_id.96303ab465
+[0m00:10:27.866369 [debug] [Thread-2  ]: Finished running node test.analytics_project.not_null_fct_user_revenue_user_id.6dd07af3dd
+[0m00:10:27.866656 [debug] [Thread-1  ]: Timing info for test.analytics_project.unique_fct_user_revenue_user_id.96303ab465 (execute): 00:10:27.866541 => 00:10:27.866544
+[0m00:10:27.867157 [debug] [Thread-1  ]: Finished running node test.analytics_project.unique_fct_user_revenue_user_id.96303ab465
+[0m00:10:27.867657 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m00:10:27.867833 [debug] [MainThread]: Connection 'test.analytics_project.unique_fct_user_revenue_user_id.96303ab465' was properly closed.
+[0m00:10:27.867995 [debug] [MainThread]: Connection 'test.analytics_project.not_null_fct_user_revenue_user_id.6dd07af3dd' was properly closed.
+[0m00:10:27.868156 [debug] [MainThread]: Connection 'test.analytics_project.not_null_fct_user_revenue_total_revenue.ee2e350a52' was properly closed.
+[0m00:10:27.868298 [debug] [MainThread]: Connection 'test.analytics_project.accepted_values_fct_user_revenue_revenue_segment__no_revenue__low_value__medium_value__high_value.f02b50dcf0' was properly closed.
+[0m00:10:27.870116 [debug] [MainThread]: Command end result
+[0m00:10:27.879105 [debug] [MainThread]: Acquiring new duckdb connection 'generate_catalog'
+[0m00:10:27.879268 [info ] [MainThread]: Building catalog
+[0m00:10:27.880593 [debug] [ThreadPool]: Acquiring new duckdb connection 'analytics.information_schema'
+[0m00:10:27.884031 [debug] [ThreadPool]: Using duckdb connection "analytics.information_schema"
+[0m00:10:27.884202 [debug] [ThreadPool]: On analytics.information_schema: BEGIN
+[0m00:10:27.884347 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m00:10:27.886306 [debug] [ThreadPool]: SQL status: OK in 0.0 seconds
+[0m00:10:27.886469 [debug] [ThreadPool]: Using duckdb connection "analytics.information_schema"
+[0m00:10:27.886645 [debug] [ThreadPool]: On analytics.information_schema: /* {"app": "dbt", "dbt_version": "1.7.7", "profile_name": "analytics_project", "target_name": "dev", "connection_name": "analytics.information_schema"} */
+select
+        'analytics' as table_database,
+        t.table_schema,
+        t.table_name,
+        t.table_type,
+        '' as table_comment,
+        c.column_name,
+        c.ordinal_position as column_index,
+        c.data_type column_type,
+        '' as column_comment,
+        '' as table_owner
+    FROM information_schema.tables t JOIN information_schema.columns c ON t.table_schema = c.table_schema AND t.table_name = c.table_name
+    WHERE (upper(t.table_schema) = upper('main'))
+    AND t.table_type IN ('BASE TABLE', 'VIEW')
+    ORDER BY
+        t.table_schema,
+        t.table_name,
+        c.ordinal_position
+[0m00:10:27.902140 [debug] [ThreadPool]: SQL status: OK in 0.0 seconds
+[0m00:10:27.904951 [debug] [ThreadPool]: On analytics.information_schema: ROLLBACK
+[0m00:10:27.905163 [debug] [ThreadPool]: Failed to rollback 'analytics.information_schema'
+[0m00:10:27.905318 [debug] [ThreadPool]: On analytics.information_schema: Close
+[0m00:10:27.911141 [info ] [MainThread]: Catalog written to /Users/adnan/Desktop/dbt_mini_project/dbt_project/target/catalog.json
+[0m00:10:27.935707 [debug] [MainThread]: Connection 'generate_catalog' was properly closed.
+[0m00:10:27.935872 [debug] [MainThread]: Connection 'analytics.information_schema' was properly closed.
+[0m00:10:27.936046 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1097dc610>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ba47610>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c123640>]}
+[0m00:10:27.936245 [debug] [MainThread]: Flushing usage events
+[0m00:10:30.350862 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107b074c0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109cf0df0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109d2aa60>]}
+
+
+============================== 00:10:30.353057 | 8e4cdbc4-31a9-42d0-82a6-439b82568560 ==============================
+[0m00:10:30.353057 [info ] [MainThread]: Running with dbt=1.7.7
+[0m00:10:30.353367 [debug] [MainThread]: running dbt with arguments {'introspect': 'True', 'log_path': '/Users/adnan/Desktop/dbt_mini_project/dbt_project/logs', 'log_format': 'default', 'quiet': 'False', 'partial_parse': 'True', 'log_cache_events': 'False', 'profiles_dir': '.', 'write_json': 'True', 'invocation_command': 'dbt docs serve --profiles-dir .', 'use_experimental_parser': 'False', 'fail_fast': 'False', 'debug': 'False', 'printer_width': '80', 'warn_error': 'None', 'no_print': 'None', 'use_colors': 'True', 'target_path': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'indirect_selection': 'eager', 'send_anonymous_usage_stats': 'True', 'cache_selected_only': 'False', 'version_check': 'True'}
+[0m00:10:30.475765 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '8e4cdbc4-31a9-42d0-82a6-439b82568560', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109cf0df0>]}
+[0m00:10:30.526101 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '8e4cdbc4-31a9-42d0-82a6-439b82568560', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109f267f0>]}
+[0m00:11:37.618538 [error] [MainThread]: Encountered an error:
+
+[0m00:11:37.660369 [error] [MainThread]: Traceback (most recent call last):
+  File "/Users/adnan/Desktop/dbt_mini_project/venv/lib/python3.9/site-packages/dbt/cli/requires.py", line 91, in wrapper
+    result, success = func(*args, **kwargs)
+  File "/Users/adnan/Desktop/dbt_mini_project/venv/lib/python3.9/site-packages/dbt/cli/requires.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/adnan/Desktop/dbt_mini_project/venv/lib/python3.9/site-packages/dbt/cli/requires.py", line 169, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/adnan/Desktop/dbt_mini_project/venv/lib/python3.9/site-packages/dbt/cli/requires.py", line 198, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/adnan/Desktop/dbt_mini_project/venv/lib/python3.9/site-packages/dbt/cli/requires.py", line 245, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/adnan/Desktop/dbt_mini_project/venv/lib/python3.9/site-packages/dbt/cli/main.py", line 324, in docs_serve
+    results = task.run()
+  File "/Users/adnan/Desktop/dbt_mini_project/venv/lib/python3.9/site-packages/dbt/task/serve.py", line 28, in run
+    httpd.serve_forever()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 232, in serve_forever
+    ready = selector.select(poll_interval)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/selectors.py", line 416, in select
+    fd_event_list = self._selector.poll(timeout)
+KeyboardInterrupt
+
+[0m00:11:37.663424 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107b074c0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109fd2520>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109fd2340>]}
+[0m00:11:37.663843 [debug] [MainThread]: Flushing usage events
